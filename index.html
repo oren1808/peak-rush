@@ -217,7 +217,7 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
   <div class="hwrap">
     <div class="hleft">
       <div class="logo"><span class="l1">Peak</span><span class="l2">Rush</span><span class="l3">3D</span></div>
-      <p class="tagline">Race your friends. Hit the terrain park. Snowboard or ski. <span style="display:inline-block;background:#ffd23f;color:#1b2550;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;vertical-align:middle">Version 15: Explorer</span></p>
+      <p class="tagline">Race your friends. Hit the terrain park. Snowboard or ski. <span style="display:inline-block;background:#ffd23f;color:#1b2550;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;vertical-align:middle">Version 16: Room fix</span></p>
       <div class="hbtns">
         <button class="hb race" id="bRace"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V6M8 7h22l-5 7 5 7H8" fill="#fff" stroke="#1b2550" stroke-width="3" stroke-linejoin="round"/><path d="M8 7h7v7H8zm7 7h7v7h-7z" fill="#1b2550"/></svg></span><span><b>Race</b><small>Beat 3 riders to the finish line</small></span></button>
         <button class="hb free" id="bFree"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 34l12-20 6 9 5-7 11 18z" fill="#fff" stroke="#1b2550" stroke-width="3" stroke-linejoin="round"/><path d="M12 19l3-5 3 5-3 2z" fill="#1fb6ff"/></svg></span><span><b>Free ride</b><small>A giant 26 km wide mountain: 34 places to explore</small></span></button>
@@ -273,6 +273,7 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
       <div class="mpcode" id="mpCode">-----</div>
       <p class="lbl">Riders here</p>
       <ul class="mplist" id="mpList"></ul>
+      <p class="mpmsg" id="mpNet"></p>
       <div class="col2"><button class="btn alt" id="mpFree">Free ride together</button><button class="btn" id="mpRace">Race together</button></div>
       <button class="btn plain" id="mpLeave" style="width:100%;margin-bottom:10px">Leave room</button>
     </div>
@@ -309,8 +310,9 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
 /* Website multiplayer: rooms over free public MQTT brokers (used only when not on claude.ai) */
 (function(){if(window.claude&&window.claude.use)return;
 var LIBS=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'];
-var URLS=window.PR_MQTT_URLS||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
-var lib=null;function load(){return lib||(lib=new Promise(function(res,rej){if(window.mqtt)return res(window.mqtt);var i=0;(function next(){if(i>=LIBS.length){lib=null;return rej(new Error('net'))}var s=document.createElement('script');s.src=LIBS[i++];s.onload=function(){window.mqtt?res(window.mqtt):next()};s.onerror=next;document.head.appendChild(s)})()}))}
+var URLS=window.PR_MQTT_URLS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://public.cloud.shiftr.io:443','wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+var NET=window.PR_NET={lib:'',up:0,total:URLS.length,tried:0,err:''};function netUi(){try{window.dispatchEvent(new Event('prnet'))}catch(e){}}
+var lib=null;function load(){return lib||(lib=new Promise(function(res,rej){if(window.mqtt)return res(window.mqtt);var i=0;(function next(){if(i>=LIBS.length){lib=null;NET.lib='fail';netUi();var er=new Error('lib');er.prMsg='Could not load the online part of the game (error LIB). Check the internet and refresh the page.';return rej(er)}var s=document.createElement('script');s.src=LIBS[i++];s.onload=function(){if(window.mqtt){NET.lib='ok';res(window.mqtt)}else next()};s.onerror=next;document.head.appendChild(s)})()}))}
 function joinRoom(name){return load().then(function(M){return new Promise(function(resolve,reject){
  var topic='peakrush/r1/'+String(name).toLowerCase().replace(/[^a-z0-9-]/g,''),meId=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4),mine={},seq=0,dirty=false,peers=new Map(),hs=[],cls=[],closed=false,done=false,fails=0;
  function snap(){return Object.freeze([{peer:meId,isMe:true,presence:mine}].concat(Array.from(peers.values()).map(function(e){return e.o})))}
@@ -325,10 +327,11 @@ function joinRoom(name){return load().then(function(M){return new Promise(functi
   onPeers:function(h){hs.push(h);return function(){var i=hs.indexOf(h);if(i>=0)hs.splice(i,1)}},
   leave:function(){if(closed)return Promise.resolve();closed=true;clearInterval(ft);clearInterval(hb);out({id:meId,l:1});setTimeout(function(){cls.forEach(function(c){try{c.end(true)}catch(e){}})},300);return Promise.resolve()},
   emit:function(){return Promise.resolve()},on:function(){return function(){}},connected:function(){return cls.some(function(c){return c.connected})},onConnection:function(){return function(){}}};
- URLS.forEach(function(u){var c;try{c=M.connect(u,{clientId:'pr_'+meId+'_'+Math.random().toString(36).slice(2,6),clean:true,keepalive:30,reconnectPeriod:3000,connectTimeout:8000,will:{topic:topic,payload:JSON.stringify({id:meId,l:1}),qos:0,retain:false}})}catch(e){fails++;return}
-  cls.push(c);c.on('connect',function(){c.subscribe(topic,{qos:0},function(){if(!done){done=true;resolve(api)}pub()})});c.on('message',onMsg);
-  c.on('error',function(){});c.on('offline',function(){})});
- setTimeout(function(){if(!done){closed=true;clearInterval(ft);clearInterval(hb);cls.forEach(function(c){try{c.end(true)}catch(e){}});reject(new Error('timeout'))}},12000);
+ NET.up=0;NET.tried=0;NET.err='';function cnt(){NET.up=cls.filter(function(c){return c.connected}).length;netUi()}
+ URLS.forEach(function(u){var c,o={};if(u.indexOf('shiftr.io')>=0){o.username='public';o.password='public'}try{c=M.connect(u,Object.assign(o,{clientId:'pr_'+meId+'_'+Math.random().toString(36).slice(2,6),clean:true,keepalive:30,reconnectPeriod:3000,connectTimeout:8000,will:{topic:topic,payload:JSON.stringify({id:meId,l:1}),qos:0,retain:false}}))}catch(e){fails++;NET.tried++;return}
+  cls.push(c);var seen=false;c.on('connect',function(){if(!seen){seen=true;NET.tried++}cnt();c.subscribe(topic,{qos:0},function(){if(!done){done=true;resolve(api)}pub()})});c.on('message',onMsg);
+  c.on('error',function(e){if(!seen){seen=true;NET.tried++}NET.err=String(e&&e.message||e).slice(0,60);cnt()});c.on('offline',function(){if(!seen){seen=true;NET.tried++}cnt()});c.on('close',cnt)});
+ setTimeout(function(){if(!done){closed=true;clearInterval(ft);clearInterval(hb);cls.forEach(function(c){try{c.end(true)}catch(e){}});var er=new Error('timeout');er.prMsg='Could not reach the game servers (error NET'+NET.tried+'). The Wi-Fi might block games. Try another Wi-Fi or phone data.';NET.up=0;netUi();reject(er)}},15000);
 })})}
 window.claude={use:function(n){return Promise.resolve(n==='room'?{join:joinRoom}:null)}};
 })();
@@ -1556,14 +1559,17 @@ document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;
  jy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jset(e)});
  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>jy.addEventListener(t,e=>{if(e.pointerId===jid)jend()}))}
 const MP={room:null,named:null,code:null,ghosts:new Map(),last:0,raceT0:0,ok:null};
+addEventListener('prnet',()=>{try{mpUi()}catch(_){}});
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function mpUi(msg){
  const inR=!!MP.named;$('mpOut').hidden=inR;$('mpIn').hidden=!inR;if(msg!=null)$('mpStatus').textContent=msg;
  if(MP.ok===false){$('mpInfo').textContent='Playing with friends works when the game is open on claude.ai. Share it with your friends (Share menu), then make or join a room.';$('mpMake').disabled=true}
- $('mpSub').textContent=inR?'In room '+MP.code+' with '+(mpOthers().length+1)+' riders':'Make a room or join with a code';
+ const NT=window.PR_NET,nt=NT&&NT.total?' \u00b7 servers '+NT.up+'/'+NT.total:'',no=mpOthers().length;
+ $('mpSub').textContent=inR?'In room '+MP.code+' with '+(no+1)+' riders':'Make a room or join with a code';
+ if(inR)$('mpNet').textContent=(no?'':'Waiting for friends. They open the game, tap Play with friends, type '+MP.code+' and tap Join.')+(nt?' (Online'+nt+')':'');
  if(inR){$('mpCode').textContent=MP.code;const ul=$('mpList'),fr=document.createDocumentFragment();
   const me=document.createElement('li');const mi=document.createElement('i');mi.style.background=look.jacket;me.append(mi,cleanName(pname)+' (you)');fr.appendChild(me);
-  mpOthers().forEach(p=>{const li=document.createElement('li'),i=document.createElement('i');i.style.background=cleanLook(p.presence.L).jacket;li.append(i,cleanName(p.presence.n)||'Rider');fr.appendChild(li)});ul.replaceChildren(fr)}
+  mpOthers().forEach(p=>{const li=document.createElement('li'),i=document.createElement('i');i.style.background=cleanLook(p.presence.L).jacket;const MD={menu:' (home screen)',race:' (racing)',free:' (free ride)'};li.append(i,(cleanName(p.presence.n)||'Rider')+(MD[p.presence.m]||''));fr.appendChild(li)});ul.replaceChildren(fr)}
  const hr=$('hRoom');hr.hidden=!inR;if(inR)hr.textContent='Room '+MP.code+' \u00b7 '+(mpOthers().length+1)+' riders';
 }
 async function mpJoin(code){
@@ -1577,7 +1583,7 @@ async function mpJoin(code){
     if(rc&&typeof rc.t0==='number'&&rc.t0>MP.raceT0&&Date.now()-rc.t0<20000&&Math.abs(Date.now()-rc.t0)<60000){MP.raceT0=rc.t0;startRace(rc.sd|0||1,rc.t0);popup((cleanName(p.presence.n)||'A friend')+' started a race!','#ffffff','')}}
    mpUi()},()=>{MP.named=null;mpUi('The room closed. Make or join one again.')});
   mpSend(true);mpUi('');
- }catch(e){MP.named=null;mpUi(e&&e.code==='not_permitted'?'Rooms are not available here.':'Could not join right now. Try again.')}
+ }catch(e){MP.named=null;mpUi(e&&e.code==='not_permitted'?'Rooms are not available here.':(e&&e.prMsg)||'Could not join right now. Try again.')}
 }
 function mpSend(force){
  if(!MP.named)return;const now=performance.now();if(!force&&now-MP.last<80)return;MP.last=now;
