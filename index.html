@@ -185,6 +185,21 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
 .records:empty{display:none}
 @media(max-width:820px){.hwrap{grid-template-columns:1fr;align-items:start}.hbtns{max-width:none}.home{background:linear-gradient(180deg,rgba(14,28,72,.7),rgba(14,28,72,.2) 60%)}}
 @media(max-width:560px){.logo{-webkit-text-stroke:4px #1b2550;text-shadow:0 5px 0 #1b2550}.hb b{font-size:28px}.hb .ic{width:48px;height:48px}.hb .ic svg{width:36px;height:36px}.big{font-size:24px}.modes{grid-template-columns:1fr}.help{font-size:13px}.tb{width:60px;height:60px;font-size:20px}#joy{width:124px;height:124px}#knob{width:54px;height:54px;margin:-27px 0 0 -27px}.tb.jump{width:80px;height:80px}.row3{grid-template-columns:1fr}#mini{width:120px;height:136px}#act{font-size:18px;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 96px)}}
+
+#touch{--js:1;--bs:1}
+.tb{width:calc(72px*var(--bs));height:calc(72px*var(--bs));font-size:calc(24px*var(--bs))}
+.tb small{font-size:calc(11px*var(--bs))}
+.tb.jump{width:calc(92px*var(--bs));height:calc(92px*var(--bs))}
+#joy{width:calc(140px*var(--js));height:calc(140px*var(--js))}
+#knob{width:calc(62px*var(--js));height:calc(62px*var(--js));margin:calc(-31px*var(--js)) 0 0 calc(-31px*var(--js))}
+@media(max-width:560px){.tb{width:calc(60px*var(--bs));height:calc(60px*var(--bs));font-size:calc(20px*var(--bs))}.tb.jump{width:calc(80px*var(--bs));height:calc(80px*var(--bs))}#joy{width:calc(124px*var(--js));height:calc(124px*var(--js))}#knob{width:calc(54px*var(--js));height:calc(54px*var(--js));margin:calc(-27px*var(--js)) 0 0 calc(-27px*var(--js))}}
+.hb.set{grid-column:1/-1;background:#e8ecf7;padding:8px 12px 8px 8px}.hb.set b{font-size:24px}
+.srow{display:grid;grid-template-columns:120px 1fr 52px;align-items:center;gap:10px;font-weight:900;margin:0 0 12px}.srow input{width:100%;accent-color:#7c3aed;height:28px}.srow b{text-align:right}
+#ctlDim{position:fixed;inset:0;background:rgba(27,37,80,.5);z-index:60}
+#ctlBar{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:62;background:#fff;color:#1b2550;border:4px solid #1b2550;border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(600px,calc(100% - 24px));box-shadow:0 6px 0 #1b2550}
+#ctlBar p{margin:0;flex:1 1 220px;font-weight:900;text-align:center}#ctlBar .btn{padding:10px 16px 8px;font-size:20px}
+body.ctlEdit #touch{z-index:61}
+body.ctlEdit #joy,body.ctlEdit #touch .tb{outline:3px dashed #ffd23f;outline-offset:3px;cursor:grab}
 </style>
 
 <canvas id="c" aria-label="3D snowboarding game"></canvas>
@@ -217,7 +232,7 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
   <div class="hwrap">
     <div class="hleft">
       <div class="logo"><span class="l1">Peak</span><span class="l2">Rush</span><span class="l3">3D</span></div>
-      <p class="tagline">Race your friends. Hit the terrain park. Snowboard or ski. <span style="display:inline-block;background:#ffd23f;color:#1b2550;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;vertical-align:middle">Version 17: No missions</span></p>
+      <p class="tagline">Race your friends. Hit the terrain park. Snowboard or ski. <span style="display:inline-block;background:#ffd23f;color:#1b2550;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;vertical-align:middle">Version 18: Settings</span></p>
       <div class="hbtns">
         <button class="hb race" id="bRace"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V6M8 7h22l-5 7 5 7H8" fill="#fff" stroke="#1b2550" stroke-width="3" stroke-linejoin="round"/><path d="M8 7h7v7H8zm7 7h7v7h-7z" fill="#1b2550"/></svg></span><span><b>Race</b><small>Beat 3 riders to the finish line</small></span></button>
         <button class="hb free" id="bFree"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 34l12-20 6 9 5-7 11 18z" fill="#fff" stroke="#1b2550" stroke-width="3" stroke-linejoin="round"/><path d="M12 19l3-5 3 5-3 2z" fill="#1fb6ff"/></svg></span><span><b>Free ride</b><small>A giant 26 km wide mountain: 34 places to explore</small></span></button>
@@ -225,6 +240,7 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
         <div class="hrow">
         <button class="hb shop" id="bShop"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="15" width="30" height="10" rx="5" fill="#ff3d7f" stroke="#1b2550" stroke-width="3" transform="rotate(-20 20 20)"/></svg></span><span><b>Shop</b><small><span class="coin"></span><span id="mCoin">0</span></small></span></button>
         <button class="hb lock" id="bLocker"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="4" width="22" height="32" rx="3" fill="#1fb6ff" stroke="#1b2550" stroke-width="3"/><path d="M13 10h14M13 15h14" stroke="#1b2550" stroke-width="3"/><circle cx="26" cy="24" r="2.5" fill="#1b2550"/></svg></span><span><b>Locker</b><small>Your gear</small></span></button>
+        <button class="hb set" id="bSet"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#1b2550" stroke-width="7" stroke-dasharray="5 4"/><circle cx="20" cy="20" r="7" fill="#fff" stroke="#1b2550" stroke-width="3"/></svg></span><span><b>Settings</b><small>Move buttons and change their size</small></span></button>
         </div>
       </div>
     </div>
@@ -289,10 +305,25 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
   <div class="m3bot"><div class="m3hint" id="m3hint">Drag to spin the mountain. Tap a place to go there!</div><div id="m3list"></div></div>
 </div>
 
+<div id="set" class="ov" hidden>
+  <div class="card">
+    <h2>Settings</h2>
+    <p class="lbl">Phone and tablet buttons</p>
+    <label class="srow">Joystick size<input type="range" id="sJs" min="60" max="170" step="5"><b id="vJs"></b></label>
+    <label class="srow">Button size<input type="range" id="sBs" min="60" max="170" step="5"><b id="vBs"></b></label>
+    <label class="srow">See-through<input type="range" id="sOp" min="30" max="100" step="5"><b id="vOp"></b></label>
+    <button class="btn" id="sMove" style="width:100%;background:#7c3aed;margin-bottom:10px">Move buttons</button>
+    <div class="col2"><button class="btn alt" id="sReset">Reset buttons</button><button class="btn plain" id="sBack">Back</button></div>
+    <p class="mpmsg" id="sNote"></p>
+  </div>
+</div>
+<div id="ctlDim" hidden></div>
+<div id="ctlBar" hidden><p>Drag the buttons where you want them</p><button class="btn" id="cDone">Done</button><button class="btn plain" id="cReset">Reset places</button></div>
 <div id="pause" class="ov" hidden>
   <div class="card">
     <h2>Paused</h2>
     <div class="row3"><button class="btn" id="pResume">Resume</button><button class="btn alt" id="pRestart">Restart</button><button class="btn plain" id="pMenu">Menu</button></div>
+    <button class="btn plain" id="pSet" style="width:100%;margin-top:10px">Settings</button>
   </div>
 </div>
 
@@ -1308,8 +1339,8 @@ function enterGame(){
 }
 function restart(){st.mode==='race'?startRace():toTop()}
 function mpOthers(){return MP.named?MP.named.peers().filter(p=>!p.isMe&&p.presence&&p.presence.n!=null):[]}
-function toMenu(){refreshHome();show('menu');$('mis').hidden=true;$('tips').classList.add('off');$('hud').hidden=true;$('touch').hidden=true;$('cd').hidden=true;$('act').hidden=true;st.act=null;st.paused=false;startAttract();refreshBest();buildPick()}
-function show(id){['menu','pause','results','shop','mp','map'].forEach(k=>$(k).hidden=k!==id)}
+function toMenu(){refreshHome();show('menu');$('tips').classList.add('off');$('hud').hidden=true;$('touch').hidden=true;$('cd').hidden=true;$('act').hidden=true;st.act=null;st.paused=false;startAttract();refreshBest();buildPick()}
+function show(id){['menu','pause','results','shop','mp','map','set'].forEach(k=>$(k).hidden=k!==id)}
 let tipT=0;function showTips(){const el=$('tips');el.innerHTML=touchUI?(st.mode==='race'?'Joystick to steer, JUMP to jump. Beat everyone down!':'Joystick to steer, JUMP to jump. Ride onto rails to slide!'):'<kbd>A</kbd><kbd>D</kbd> or <kbd>&larr;</kbd><kbd>&rarr;</kbd> steer &nbsp; <kbd>Space</kbd> jump &nbsp; <kbd>W</kbd> flip &nbsp; <kbd>S</kbd> tuck or grab'+(st.mode==='free'?' &nbsp; <kbd>F</kbd> walk':'');el.classList.remove('off');clearTimeout(tipT);tipT=setTimeout(()=>el.classList.add('off'),7000)}
 function refreshBest(){const a=[];if(best.race)a.push('Best race time: '+fmt(best.race));if(best.free)a.push('Best free ride score: '+best.free.toLocaleString());$('bestLine').textContent=a.join('  |  ');$('mCoin').textContent=coins.toLocaleString();const mb=$('myBoard'),x=mb.getContext('2d');x.clearRect(0,0,440,100);x.save();x.translate(6,8);drawBoard(x,myBoard(),428,84);x.restore();$('myBoardName').textContent=myBoard().name}
 function setPause(p){if(st.mode==='menu'||!$('results').hidden||!$('shop').hidden)return;st.paused=p;show(p?'pause':null)}
@@ -1559,6 +1590,34 @@ document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;
  jy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jset(e)});
  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>jy.addEventListener(t,e=>{if(e.pointerId===jid)jend()}))}
 const MP={room:null,named:null,code:null,ghosts:new Map(),last:0,raceT0:0,ok:null};
+
+const CTL={js:1,bs:1,op:1,pos:{}};
+try{const c=JSON.parse(localStorage.getItem('peakrush_ctl')||'{}');for(const k of ['js','bs','op'])if(typeof c[k]==='number'&&c[k]>=0.3&&c[k]<=2)CTL[k]=c[k];if(c.pos&&typeof c.pos==='object')for(const k in c.pos){const q=c.pos[k];if(q&&Number.isFinite(q.x)&&Number.isFinite(q.y))CTL.pos[k]={x:q.x,y:q.y}}}catch(e){}
+const SET={from:'menu',pt:true,pw:true,dr:null};
+function ctlEls(){return [['joy',$('joy')]].concat([...document.querySelectorAll('#touch .tb')].map(b=>[b.dataset.k,b]))}
+function ctlSave(){try{localStorage.setItem('peakrush_ctl',JSON.stringify(CTL))}catch(e){}}
+function ctlApply(){const t=$('touch');t.style.setProperty('--js',CTL.js);t.style.setProperty('--bs',CTL.bs);
+ for(const [k,el] of ctlEls()){el.style.opacity=CTL.op<1?CTL.op:'';const p=CTL.pos[k];
+  if(!p){el.style.position=el.style.left=el.style.top='';continue}
+  const cs=getComputedStyle(el),w=el.offsetWidth||parseFloat(cs.width)||72,h=el.offsetHeight||parseFloat(cs.height)||w;el.style.position='fixed';
+  el.style.left=Math.round(Math.max(4,Math.min(innerWidth-w-4,p.x*innerWidth-w/2)))+'px';el.style.top=Math.round(Math.max(4,Math.min(innerHeight-h-4,p.y*innerHeight-h/2)))+'px'}}
+function ctlGrab(){for(const [k,el] of ctlEls()){if(CTL.pos[k])continue;const r=el.getBoundingClientRect();if(r.width)CTL.pos[k]={x:(r.left+r.width/2)/innerWidth,y:(r.top+r.height/2)/innerHeight}}ctlApply()}
+function setUi(){const f=(id,v)=>{$('s'+id).value=Math.round(v*100);$('v'+id).textContent=Math.round(v*100)+'%'};f('Js',CTL.js);f('Bs',CTL.bs);f('Op',CTL.op);
+ $('sNote').textContent=touchUI?'':'These buttons are for phones and tablets. On a computer you play with the keyboard.'}
+function openSet(from){SET.from=from;setUi();show('set')}
+function closeSet(){show(SET.from==='pause'?'pause':'menu')}
+[['Js','js'],['Bs','bs'],['Op','op']].forEach(([id,k])=>$('s'+id).addEventListener('input',e=>{CTL[k]=Math.max(0.3,Math.min(2,(+e.target.value||100)/100));$('v'+id).textContent=Math.round(CTL[k]*100)+'%';ctlApply();ctlSave()}));
+function ctlEdit(on){const b=document.body;if(on){SET.pt=$('touch').hidden;SET.pw=$('bWalk').hidden;show(null);$('touch').hidden=false;$('bWalk').hidden=false;b.classList.add('ctlEdit');$('ctlDim').hidden=false;$('ctlBar').hidden=false;requestAnimationFrame(ctlGrab)}
+ else{SET.dr=null;b.classList.remove('ctlEdit');$('ctlDim').hidden=true;$('ctlBar').hidden=true;$('touch').hidden=SET.pt;$('bWalk').hidden=SET.pw;ctlSave();openSet(SET.from)}}
+$('bSet').addEventListener('click',()=>openSet('menu'));$('pSet').addEventListener('click',()=>openSet('pause'));$('sBack').addEventListener('click',closeSet);
+$('sMove').addEventListener('click',()=>ctlEdit(true));$('cDone').addEventListener('click',()=>ctlEdit(false));
+$('cReset').addEventListener('click',()=>{CTL.pos={};ctlApply();requestAnimationFrame(()=>{ctlGrab();ctlSave()})});
+$('sReset').addEventListener('click',()=>{CTL.js=CTL.bs=CTL.op=1;CTL.pos={};ctlApply();ctlSave();setUi()});
+addEventListener('pointerdown',e=>{if(!document.body.classList.contains('ctlEdit'))return;const el=e.target.closest&&e.target.closest('#joy,#touch .tb');if(!el)return;e.preventDefault();e.stopPropagation();
+ const r=el.getBoundingClientRect();SET.dr={k:el.id==='joy'?'joy':el.dataset.k,id:e.pointerId,ox:e.clientX-(r.left+r.width/2),oy:e.clientY-(r.top+r.height/2)}},true);
+addEventListener('pointermove',e=>{const d=SET.dr;if(!d||e.pointerId!==d.id)return;e.preventDefault();e.stopPropagation();CTL.pos[d.k]={x:Math.max(0,Math.min(1,(e.clientX-d.ox)/innerWidth)),y:Math.max(0,Math.min(1,(e.clientY-d.oy)/innerHeight))};ctlApply()},true);
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{const d=SET.dr;if(!d||e.pointerId!==d.id)return;e.stopPropagation();SET.dr=null;ctlSave()},true));
+addEventListener('resize',()=>ctlApply());ctlApply();
 addEventListener('prnet',()=>{try{mpUi()}catch(_){}});
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function mpUi(msg){
