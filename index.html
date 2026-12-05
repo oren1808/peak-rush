@@ -306,6 +306,49 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* Website multiplayer: rooms over WebRTC with the free PeerJS broker (used only when not on claude.ai) */
+(function(){if(window.claude&&window.claude.use)return;
+var lib=null;function load(){return lib||(lib=new Promise(function(res,rej){if(window.Peer)return res(window.Peer);var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=function(){res(window.Peer)};s.onerror=function(){lib=null;rej(new Error('net'))};document.head.appendChild(s)}))}
+function opts(){return Object.assign({debug:0},window.PR_PEER_OPTS||{})}
+function joinRoom(name){return load().then(function(Peer){return new Promise(function(resolve,reject){
+ var hostId='peakrush-'+String(name).toLowerCase().replace(/[^a-z0-9]/g,''),meId=null,mine={},peers=new Map(),hs=[],peer=null,isHost=false,conns=new Map(),hostConn=null,closed=false,done=false,lastHost=0;
+ function snap(){return Object.freeze([{peer:meId||'me',isMe:true,presence:mine}].concat(Array.from(peers.values()).map(function(e){return e.o})))}
+ function fire(j,l,u){var s=snap();hs.slice().forEach(function(h){try{h({peers:s,joined:j,left:l,updated:u})}catch(e){}})}
+ function upd(id,p){if(!id||id===meId)return;var was=peers.has(id),o={peer:id,isMe:false,presence:p||{},updatedAt:Date.now()};peers.set(id,{o:o,t:Date.now()});fire(was?[]:[o],[],was?[o]:[])}
+ function gone(id){var e=peers.get(id);if(!e)return;peers.delete(id);fire([],[e.o],[])}
+ function send(c,m){try{if(c&&c.open)c.send(m)}catch(e){}}
+ function bcast(m,ex){conns.forEach(function(c,id){if(id!==ex)send(c,m)})}
+ function out(m){if(isHost)bcast(m);else send(hostConn,m)}
+ function pub(){if(meId)out({t:'p',id:meId,p:mine})}
+ function onMsg(from,m){if(!m||typeof m!=='object')return;if(m.t==='p'){upd(m.id,m.p);if(isHost)bcast(m,from)}else if(m.t==='l'){gone(m.id);if(isHost)bcast(m,from)}}
+ var iv=setInterval(function(){var n=Date.now();if(!isHost&&hostConn&&n-lastHost>15000){var hc=hostConn;hostConn=null;try{hc.close()}catch(e){}Array.from(peers.keys()).forEach(gone);retry();return}peers.forEach(function(e,id){if(n-e.t>16000)gone(id)});pub()},2500);
+ var api={name:name,presence:function(patch){mine=Object.assign({},mine,patch);for(var k in patch)if(patch[k]===null)delete mine[k];pub();return Promise.resolve()},peers:snap,
+  onPeers:function(h){hs.push(h);return function(){var i=hs.indexOf(h);if(i>=0)hs.splice(i,1)}},
+  leave:function(){closed=true;clearInterval(iv);if(meId)out({t:'l',id:meId});setTimeout(function(){try{peer&&peer.destroy()}catch(e){}},250);return Promise.resolve()},
+  emit:function(){return Promise.resolve()},on:function(){return function(){}},connected:function(){return isHost||!!(hostConn&&hostConn.open)},onConnection:function(){return function(){}}};
+ function ok(){if(!done){done=true;resolve(api)}}
+ setTimeout(function(){if(!done){closed=true;clearInterval(iv);try{peer&&peer.destroy()}catch(e){}reject(new Error('timeout'))}},20000);
+ function retry(){if(closed)return;try{peer&&peer.destroy()}catch(e){}peer=null;setTimeout(start,400+Math.random()*1600)}
+ function start(){if(closed)return;isHost=false;hostConn=null;conns.clear();
+  var h=new Peer(hostId,opts());peer=h;
+  h.on('open',function(id){if(closed)return h.destroy();isHost=true;meId=id;ok();pub()});
+  h.on('connection',function(c){c.on('open',function(){conns.set(c.peer,c);send(c,{t:'p',id:meId,p:mine});peers.forEach(function(e,id){if(id!==c.peer)send(c,{t:'p',id:id,p:e.o.presence})})});
+   c.on('data',function(m){onMsg(c.peer,m)});c.on('close',function(){conns.delete(c.peer);gone(c.peer);bcast({t:'l',id:c.peer})});c.on('error',function(){})});
+  h.on('disconnected',function(){if(!closed&&isHost)try{h.reconnect()}catch(e){}});
+  h.on('error',function(e){if(e.type==='unavailable-id'&&!isHost){h.destroy();asClient()}else if(!isHost){retry()}});
+ }
+ function asClient(){if(closed)return;var p=new Peer(opts());peer=p;
+  p.on('open',function(id){if(closed)return p.destroy();meId=id;var c=p.connect(hostId,{reliable:true});hostConn=c;lastHost=Date.now();
+   c.on('open',function(){lastHost=Date.now();ok();pub()});c.on('data',function(m){lastHost=Date.now();onMsg(null,m)});
+   c.on('close',function(){if(closed||hostConn!==c)return;hostConn=null;Array.from(peers.keys()).forEach(gone);retry()});c.on('error',function(e){c.on('iceStateChanged',function(s){
+  p.on('error',function(e){if(!closed)retry()});
+ }
+ start();
+})})}
+window.claude={use:function(n){return Promise.resolve(n==='room'?{join:joinRoom}:null)}};
+})();
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
 if(!window.THREE){$('load').textContent='The 3D engine could not load. Check your connection and reload.';throw new Error('no three')}
@@ -1509,7 +1552,6 @@ function mpFrame(t){
 }
 Promise.resolve(window.claude?.use?.('room')).then(r=>{MP.room=r;MP.ok=!!r;mpUi()}).catch(()=>{MP.ok=false;mpUi()});
 setTimeout(()=>{if(MP.ok==null){MP.ok=false;mpUi()}},12000);
-if(!window.claude?.use){MP.ok=false;$('bMp').style.display='none'}
 if(!window.claude?.use)MP.ok=false;
 $('mpJoinForm').addEventListener('submit',e=>{e.preventDefault();mpJoin($('mpCodeIn').value)});
 $('nameForm').addEventListener('submit',e=>{e.preventDefault();const v=cleanName($('nameIn').value);if(v){pname=v;save();mpSend(true)}$('nameForm').hidden=true;$('bName').hidden=false;refreshHome()});
