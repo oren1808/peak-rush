@@ -193,7 +193,7 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
 <div id="hud" hidden>
   <div id="hRoom" hidden></div>
   <div class="top">
-    <div><div class="stat"><div id="hBig" class="big">1st</div><div id="hSub" class="sub">0:00.0</div></div><div class="stat" id="mis" hidden><b>Mission</b><span></span></div></div>
+    <div><div class="stat"><div id="hBig" class="big">1st</div><div id="hSub" class="sub">0:00.0</div></div></div>
     <div class="stat"><div class="big"><span class="coin"></span><span id="hCoin">0</span></div><div class="sub">coins</div></div>
     <div id="prog"></div>
     <div class="spacer" id="spc" hidden></div>
@@ -217,7 +217,7 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
   <div class="hwrap">
     <div class="hleft">
       <div class="logo"><span class="l1">Peak</span><span class="l2">Rush</span><span class="l3">3D</span></div>
-      <p class="tagline">Race your friends. Hit the terrain park. Snowboard or ski. <span style="display:inline-block;background:#ffd23f;color:#1b2550;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;vertical-align:middle">Version 16: Room fix</span></p>
+      <p class="tagline">Race your friends. Hit the terrain park. Snowboard or ski. <span style="display:inline-block;background:#ffd23f;color:#1b2550;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;vertical-align:middle">Version 17: No missions</span></p>
       <div class="hbtns">
         <button class="hb race" id="bRace"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V6M8 7h22l-5 7 5 7H8" fill="#fff" stroke="#1b2550" stroke-width="3" stroke-linejoin="round"/><path d="M8 7h7v7H8zm7 7h7v7h-7z" fill="#1b2550"/></svg></span><span><b>Race</b><small>Beat 3 riders to the finish line</small></span></button>
         <button class="hb free" id="bFree"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 34l12-20 6 9 5-7 11 18z" fill="#fff" stroke="#1b2550" stroke-width="3" stroke-linejoin="round"/><path d="M12 19l3-5 3 5-3 2z" fill="#1fb6ff"/></svg></span><span><b>Free ride</b><small>A giant 26 km wide mountain: 34 places to explore</small></span></button>
@@ -1160,9 +1160,9 @@ function tricks(r){
 const MISSIONS=[{t:'Collect 10 coins',k:'coin',n:10},{t:'Land a 360',k:'spin',n:2},{t:'Slide 2 rails or boxes',k:'rail',n:2},{t:'Do a backflip',k:'flip',n:1},{t:'Grab in the air',k:'grab',n:1},{t:'Go 50 km/h',k:'speed',n:50},{t:'Land a 540',k:'spin',n:3},{t:'Score 5,000 points',k:'score',n:5000},{t:'Slide the rainbow rail',k:'rainbow',n:1},{t:'Collect 40 coins',k:'coin',n:40},{t:'Do a double backflip',k:'flip',n:2},{t:'Slide 6 rails or boxes',k:'rail',n:6},{t:'Land a 720',k:'spin',n:4},{t:'Go 75 km/h',k:'speed',n:75},{t:'Score 25,000 points',k:'score',n:25000}];
 let mProg=0,mDoneT=0,found=[];
 function curMission(){return MISSIONS[mIdx%MISSIONS.length]}
-function mEvent(k,v){if(st.mode!=='free'||mDoneT>0)return;const M=curMission();if(M.k!==k)return;if(k==='coin'||k==='rail')mProg+=v;else mProg=Math.max(mProg,v);
+function mEvent(k,v){return;const M=curMission();if(M.k!==k)return;if(k==='coin'||k==='rail')mProg+=v;else mProg=Math.max(mProg,v);
  if(mProg>=M.n){const rw=50+25*Math.min(10,Math.floor(mIdx/2));addCoins(rw);sfx('mission');mIdx++;mProg=0;mDoneT=3;save();drawMission('Mission complete! +'+rw+' coins',M.t)}else drawMission()}
-function drawMission(head,sub){const el=$('mis');if(!el)return;el.hidden=st.mode!=='free';if(el.hidden)return;el.classList.toggle('done',!!head);const M=curMission();
+function drawMission(head,sub){return;const el=$('mis');if(!el)return;el.hidden=st.mode!=='free';if(el.hidden)return;el.classList.toggle('done',!!head);const M=curMission();
  el.children[0].textContent=head||'Mission';el.children[1].textContent=head?sub:M.t+(M.n>1&&M.k!=='spin'&&M.k!=='flip'?'  ('+Math.min(mProg,M.n).toLocaleString()+' / '+M.n.toLocaleString()+')':'')}
 function award(names,pts){sfx('trick');xp+=Math.round(pts/20);setTimeout(()=>mEvent('score',st.score),0);st.combo++;st.comboT=5;const tot=pts*st.combo,c=Math.max(1,Math.round(tot/100));addCoins(c);st.score+=tot;popup(names.join(' + '),'#ffd23f','+'+tot.toLocaleString()+' points, +'+c+' coins'+(st.combo>1?'  combo x'+st.combo:''))}
 function railCheck(r){
