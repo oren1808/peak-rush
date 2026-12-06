@@ -59,7 +59,7 @@ h2{font:400 34px/1.05 'Lilita One',Impact,sans-serif;margin:0 0 6px;color:#1b255
 .spacer{flex:1}
 #bCam{pointer-events:auto;height:46px;padding:0 10px;border-radius:14px;border:3px solid #1b2550;background:#fff;color:#1b2550;font:900 14px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1b2550}
 #bSnd,#bPause{pointer-events:auto;width:46px;height:46px;border-radius:14px;border:3px solid #1b2550;background:#fff;color:#1b2550;font:900 18px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1b2550}
-#mini{pointer-events:auto;cursor:pointer;position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(max(10px,env(safe-area-inset-top,0px)) + 62px);width:150px;height:170px;border:3px solid #1b2550;border-radius:14px;background:#fff;box-shadow:0 4px 0 #1b2550}
+#mini{pointer-events:auto;cursor:pointer;position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(max(10px,env(safe-area-inset-top,0px)) + 62px);width:calc(150px*var(--ms,1));height:calc(170px*var(--ms,1));border:3px solid #1b2550;border-radius:14px;background:#fff;box-shadow:0 4px 0 #1b2550}
 #act{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 110px);pointer-events:auto;font:400 22px/1 'Lilita One',Impact,sans-serif;background:#ffd23f;color:#1b2550;border:3px solid #1b2550;border-radius:16px;padding:12px 18px;box-shadow:0 5px 0 #1b2550;cursor:pointer;white-space:nowrap}
 #act kbd{font:900 14px Nunito,sans-serif;background:#fff;border:2px solid #1b2550;border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
 #fade{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
@@ -184,7 +184,7 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
 .records{font-size:13px;font-weight:800;color:#3a4675;margin-top:10px}
 .records:empty{display:none}
 @media(max-width:820px){.hwrap{grid-template-columns:1fr;align-items:start}.hbtns{max-width:none}.home{background:linear-gradient(180deg,rgba(14,28,72,.7),rgba(14,28,72,.2) 60%)}}
-@media(max-width:560px){.logo{-webkit-text-stroke:4px #1b2550;text-shadow:0 5px 0 #1b2550}.hb b{font-size:28px}.hb .ic{width:48px;height:48px}.hb .ic svg{width:36px;height:36px}.big{font-size:24px}.modes{grid-template-columns:1fr}.help{font-size:13px}.tb{width:60px;height:60px;font-size:20px}#joy{width:124px;height:124px}#knob{width:54px;height:54px;margin:-27px 0 0 -27px}.tb.jump{width:80px;height:80px}.row3{grid-template-columns:1fr}#mini{width:120px;height:136px}#act{font-size:18px;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 96px)}}
+@media(max-width:560px){.logo{-webkit-text-stroke:4px #1b2550;text-shadow:0 5px 0 #1b2550}.hb b{font-size:28px}.hb .ic{width:48px;height:48px}.hb .ic svg{width:36px;height:36px}.big{font-size:24px}.modes{grid-template-columns:1fr}.help{font-size:13px}.tb{width:60px;height:60px;font-size:20px}#joy{width:124px;height:124px}#knob{width:54px;height:54px;margin:-27px 0 0 -27px}.tb.jump{width:80px;height:80px}.row3{grid-template-columns:1fr}#mini{width:calc(120px*var(--ms,1));height:calc(136px*var(--ms,1))}#act{font-size:18px;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 96px)}}
 
 #touch{--js:1;--bs:1}
 .tb{width:calc(72px*var(--bs));height:calc(72px*var(--bs));font-size:calc(24px*var(--bs))}
@@ -199,7 +199,8 @@ details.how{margin-top:12px}details.how summary{font-weight:900;font-size:14px;c
 #ctlBar{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:62;background:#fff;color:#1b2550;border:4px solid #1b2550;border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(600px,calc(100% - 24px));box-shadow:0 6px 0 #1b2550}
 #ctlBar p{margin:0;flex:1 1 220px;font-weight:900;text-align:center}#ctlBar .btn{padding:10px 16px 8px;font-size:20px}
 body.ctlEdit #touch{z-index:61}
-body.ctlEdit #joy,body.ctlEdit #touch .tb{outline:3px dashed #ffd23f;outline-offset:3px;cursor:grab}
+body.ctlEdit #joy,body.ctlEdit #touch .tb,body.ctlEdit #mini{outline:3px dashed #ffd23f;outline-offset:3px;cursor:grab}
+body.ctlEdit #hud{z-index:61}body.ctlEdit #hud .top,body.ctlEdit #hRoom{visibility:hidden}
 </style>
 
 <canvas id="c" aria-label="3D snowboarding game"></canvas>
@@ -232,7 +233,7 @@ body.ctlEdit #joy,body.ctlEdit #touch .tb{outline:3px dashed #ffd23f;outline-off
   <div class="hwrap">
     <div class="hleft">
       <div class="logo"><span class="l1">Peak</span><span class="l2">Rush</span><span class="l3">3D</span></div>
-      <p class="tagline">Race your friends. Hit the terrain park. Snowboard or ski. <span style="display:inline-block;background:#ffd23f;color:#1b2550;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;vertical-align:middle">Version 18: Settings</span></p>
+      <p class="tagline">Race your friends. Hit the terrain park. Snowboard or ski. <span style="display:inline-block;background:#ffd23f;color:#1b2550;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;vertical-align:middle">Version 19: Map size</span></p>
       <div class="hbtns">
         <button class="hb race" id="bRace"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V6M8 7h22l-5 7 5 7H8" fill="#fff" stroke="#1b2550" stroke-width="3" stroke-linejoin="round"/><path d="M8 7h7v7H8zm7 7h7v7h-7z" fill="#1b2550"/></svg></span><span><b>Race</b><small>Beat 3 riders to the finish line</small></span></button>
         <button class="hb free" id="bFree"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 34l12-20 6 9 5-7 11 18z" fill="#fff" stroke="#1b2550" stroke-width="3" stroke-linejoin="round"/><path d="M12 19l3-5 3 5-3 2z" fill="#1fb6ff"/></svg></span><span><b>Free ride</b><small>A giant 26 km wide mountain: 34 places to explore</small></span></button>
@@ -240,7 +241,7 @@ body.ctlEdit #joy,body.ctlEdit #touch .tb{outline:3px dashed #ffd23f;outline-off
         <div class="hrow">
         <button class="hb shop" id="bShop"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="15" width="30" height="10" rx="5" fill="#ff3d7f" stroke="#1b2550" stroke-width="3" transform="rotate(-20 20 20)"/></svg></span><span><b>Shop</b><small><span class="coin"></span><span id="mCoin">0</span></small></span></button>
         <button class="hb lock" id="bLocker"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="4" width="22" height="32" rx="3" fill="#1fb6ff" stroke="#1b2550" stroke-width="3"/><path d="M13 10h14M13 15h14" stroke="#1b2550" stroke-width="3"/><circle cx="26" cy="24" r="2.5" fill="#1b2550"/></svg></span><span><b>Locker</b><small>Your gear</small></span></button>
-        <button class="hb set" id="bSet"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#1b2550" stroke-width="7" stroke-dasharray="5 4"/><circle cx="20" cy="20" r="7" fill="#fff" stroke="#1b2550" stroke-width="3"/></svg></span><span><b>Settings</b><small>Move buttons and change their size</small></span></button>
+        <button class="hb set" id="bSet"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#1b2550" stroke-width="7" stroke-dasharray="5 4"/><circle cx="20" cy="20" r="7" fill="#fff" stroke="#1b2550" stroke-width="3"/></svg></span><span><b>Settings</b><small>Move buttons and the map, change their size</small></span></button>
         </div>
       </div>
     </div>
@@ -312,13 +313,15 @@ body.ctlEdit #joy,body.ctlEdit #touch .tb{outline:3px dashed #ffd23f;outline-off
     <label class="srow">Joystick size<input type="range" id="sJs" min="60" max="170" step="5"><b id="vJs"></b></label>
     <label class="srow">Button size<input type="range" id="sBs" min="60" max="170" step="5"><b id="vBs"></b></label>
     <label class="srow">See-through<input type="range" id="sOp" min="30" max="100" step="5"><b id="vOp"></b></label>
-    <button class="btn" id="sMove" style="width:100%;background:#7c3aed;margin-bottom:10px">Move buttons</button>
+    <p class="lbl">Map</p>
+    <label class="srow">Map size<input type="range" id="sMs" min="60" max="200" step="5"><b id="vMs"></b></label>
+    <button class="btn" id="sMove" style="width:100%;background:#7c3aed;margin-bottom:10px">Move buttons and map</button>
     <div class="col2"><button class="btn alt" id="sReset">Reset buttons</button><button class="btn plain" id="sBack">Back</button></div>
     <p class="mpmsg" id="sNote"></p>
   </div>
 </div>
 <div id="ctlDim" hidden></div>
-<div id="ctlBar" hidden><p>Drag the buttons where you want them</p><button class="btn" id="cDone">Done</button><button class="btn plain" id="cReset">Reset places</button></div>
+<div id="ctlBar" hidden><p>Drag the buttons and the map where you want them</p><button class="btn" id="cDone">Done</button><button class="btn plain" id="cReset">Reset places</button></div>
 <div id="pause" class="ov" hidden>
   <div class="card">
     <h2>Paused</h2>
@@ -335,9 +338,6 @@ body.ctlEdit #joy,body.ctlEdit #touch .tb{outline:3px dashed #ffd23f;outline-off
     <div class="row3"><button class="btn" id="rAgain">Race again</button><button class="btn gold" id="rShop" style="grid-column:auto">Shop</button><button class="btn plain" id="rMenu">Menu</button></div>
   </div>
 </div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
 /* Website multiplayer: rooms over free public MQTT brokers (used only when not on claude.ai) */
 (function(){if(window.claude&&window.claude.use)return;
 var LIBS=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'];
@@ -367,6 +367,9 @@ function joinRoom(name){return load().then(function(M){return new Promise(functi
 window.claude={use:function(n){return Promise.resolve(n==='room'?{join:joinRoom}:null)}};
 })();
 </script>
+<script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1334,7 +1337,7 @@ let fading=false;
 function fadeTo(f){if(fading)return;fading=true;const el=$('fade');el.classList.add('on');setTimeout(()=>{f();fading=false;setTimeout(()=>el.classList.remove('on'),120)},380)}
 function enterGame(){
  show(null);$('cd').hidden=st.mode!=='race';resetCam();$('hud').hidden=false;
- const race=st.mode==='race';$('prog').hidden=!race;$('spc').hidden=race;$('mini').hidden=race;
+ const race=st.mode==='race';$('prog').hidden=!race;$('spc').hidden=race;$('mini').hidden=race;ctlApply();
  $('touch').hidden=!touchUI;st.paused=false;setWalkBtn();snapCam();show(null);$('mp').hidden=true;drawMission();showTips();
 }
 function restart(){st.mode==='race'?startRace():toTop()}
@@ -1591,30 +1594,30 @@ document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;
  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>jy.addEventListener(t,e=>{if(e.pointerId===jid)jend()}))}
 const MP={room:null,named:null,code:null,ghosts:new Map(),last:0,raceT0:0,ok:null};
 
-const CTL={js:1,bs:1,op:1,pos:{}};
-try{const c=JSON.parse(localStorage.getItem('peakrush_ctl')||'{}');for(const k of ['js','bs','op'])if(typeof c[k]==='number'&&c[k]>=0.3&&c[k]<=2)CTL[k]=c[k];if(c.pos&&typeof c.pos==='object')for(const k in c.pos){const q=c.pos[k];if(q&&Number.isFinite(q.x)&&Number.isFinite(q.y))CTL.pos[k]={x:q.x,y:q.y}}}catch(e){}
+const CTL={js:1,bs:1,op:1,ms:1,pos:{}};
+try{const c=JSON.parse(localStorage.getItem('peakrush_ctl')||'{}');for(const k of ['js','bs','op','ms'])if(typeof c[k]==='number'&&c[k]>=0.3&&c[k]<=2)CTL[k]=c[k];if(c.pos&&typeof c.pos==='object')for(const k in c.pos){const q=c.pos[k];if(q&&Number.isFinite(q.x)&&Number.isFinite(q.y))CTL.pos[k]={x:q.x,y:q.y}}}catch(e){}
 const SET={from:'menu',pt:true,pw:true,dr:null};
-function ctlEls(){return [['joy',$('joy')]].concat([...document.querySelectorAll('#touch .tb')].map(b=>[b.dataset.k,b]))}
+function ctlEls(){return [['joy',$('joy')],['map',$('mini')]].concat([...document.querySelectorAll('#touch .tb')].map(b=>[b.dataset.k,b]))}
 function ctlSave(){try{localStorage.setItem('peakrush_ctl',JSON.stringify(CTL))}catch(e){}}
-function ctlApply(){const t=$('touch');t.style.setProperty('--js',CTL.js);t.style.setProperty('--bs',CTL.bs);
- for(const [k,el] of ctlEls()){el.style.opacity=CTL.op<1?CTL.op:'';const p=CTL.pos[k];
+function ctlApply(){const t=$('touch');t.style.setProperty('--js',CTL.js);t.style.setProperty('--bs',CTL.bs);$('mini').style.setProperty('--ms',CTL.ms);
+ for(const [k,el] of ctlEls()){if(k!=='map')el.style.opacity=CTL.op<1?CTL.op:'';const p=CTL.pos[k];
   if(!p){el.style.position=el.style.left=el.style.top='';continue}
   const cs=getComputedStyle(el),w=el.offsetWidth||parseFloat(cs.width)||72,h=el.offsetHeight||parseFloat(cs.height)||w;el.style.position='fixed';
   el.style.left=Math.round(Math.max(4,Math.min(innerWidth-w-4,p.x*innerWidth-w/2)))+'px';el.style.top=Math.round(Math.max(4,Math.min(innerHeight-h-4,p.y*innerHeight-h/2)))+'px'}}
 function ctlGrab(){for(const [k,el] of ctlEls()){if(CTL.pos[k])continue;const r=el.getBoundingClientRect();if(r.width)CTL.pos[k]={x:(r.left+r.width/2)/innerWidth,y:(r.top+r.height/2)/innerHeight}}ctlApply()}
-function setUi(){const f=(id,v)=>{$('s'+id).value=Math.round(v*100);$('v'+id).textContent=Math.round(v*100)+'%'};f('Js',CTL.js);f('Bs',CTL.bs);f('Op',CTL.op);
- $('sNote').textContent=touchUI?'':'These buttons are for phones and tablets. On a computer you play with the keyboard.'}
+function setUi(){const f=(id,v)=>{$('s'+id).value=Math.round(v*100);$('v'+id).textContent=Math.round(v*100)+'%'};f('Js',CTL.js);f('Bs',CTL.bs);f('Op',CTL.op);f('Ms',CTL.ms);
+ $('sNote').textContent=touchUI?'':'The joystick and buttons are for phones and tablets. On a computer you play with the keyboard. The map works everywhere.'}
 function openSet(from){SET.from=from;setUi();show('set')}
 function closeSet(){show(SET.from==='pause'?'pause':'menu')}
-[['Js','js'],['Bs','bs'],['Op','op']].forEach(([id,k])=>$('s'+id).addEventListener('input',e=>{CTL[k]=Math.max(0.3,Math.min(2,(+e.target.value||100)/100));$('v'+id).textContent=Math.round(CTL[k]*100)+'%';ctlApply();ctlSave()}));
-function ctlEdit(on){const b=document.body;if(on){SET.pt=$('touch').hidden;SET.pw=$('bWalk').hidden;show(null);$('touch').hidden=false;$('bWalk').hidden=false;b.classList.add('ctlEdit');$('ctlDim').hidden=false;$('ctlBar').hidden=false;requestAnimationFrame(ctlGrab)}
- else{SET.dr=null;b.classList.remove('ctlEdit');$('ctlDim').hidden=true;$('ctlBar').hidden=true;$('touch').hidden=SET.pt;$('bWalk').hidden=SET.pw;ctlSave();openSet(SET.from)}}
+[['Js','js'],['Bs','bs'],['Op','op'],['Ms','ms']].forEach(([id,k])=>$('s'+id).addEventListener('input',e=>{CTL[k]=Math.max(0.3,Math.min(2,(+e.target.value||100)/100));$('v'+id).textContent=Math.round(CTL[k]*100)+'%';ctlApply();ctlSave()}));
+function ctlEdit(on){const b=document.body;if(on){SET.pt=$('touch').hidden;SET.pw=$('bWalk').hidden;SET.ph=$('hud').hidden;SET.pm=$('mini').hidden;show(null);$('touch').hidden=false;$('bWalk').hidden=false;$('hud').hidden=false;$('mini').hidden=false;if(!miniBase||!st.pl){mctx.fillStyle='#dfe9f7';mctx.fillRect(0,0,300,340);mctx.fillStyle='#1b2550';mctx.font="900 40px Nunito,sans-serif";mctx.textAlign='center';mctx.textBaseline='middle';mctx.fillText('MAP',150,170)}b.classList.add('ctlEdit');$('ctlDim').hidden=false;$('ctlBar').hidden=false;requestAnimationFrame(ctlGrab)}
+ else{SET.dr=null;b.classList.remove('ctlEdit');$('ctlDim').hidden=true;$('ctlBar').hidden=true;$('touch').hidden=SET.pt;$('bWalk').hidden=SET.pw;$('hud').hidden=SET.ph;$('mini').hidden=SET.pm;ctlSave();openSet(SET.from)}}
 $('bSet').addEventListener('click',()=>openSet('menu'));$('pSet').addEventListener('click',()=>openSet('pause'));$('sBack').addEventListener('click',closeSet);
 $('sMove').addEventListener('click',()=>ctlEdit(true));$('cDone').addEventListener('click',()=>ctlEdit(false));
 $('cReset').addEventListener('click',()=>{CTL.pos={};ctlApply();requestAnimationFrame(()=>{ctlGrab();ctlSave()})});
 $('sReset').addEventListener('click',()=>{CTL.js=CTL.bs=CTL.op=1;CTL.pos={};ctlApply();ctlSave();setUi()});
-addEventListener('pointerdown',e=>{if(!document.body.classList.contains('ctlEdit'))return;const el=e.target.closest&&e.target.closest('#joy,#touch .tb');if(!el)return;e.preventDefault();e.stopPropagation();
- const r=el.getBoundingClientRect();SET.dr={k:el.id==='joy'?'joy':el.dataset.k,id:e.pointerId,ox:e.clientX-(r.left+r.width/2),oy:e.clientY-(r.top+r.height/2)}},true);
+addEventListener('pointerdown',e=>{if(!document.body.classList.contains('ctlEdit'))return;const el=e.target.closest&&e.target.closest('#joy,#touch .tb,#mini');if(!el)return;e.preventDefault();e.stopPropagation();
+ const r=el.getBoundingClientRect();SET.dr={k:el.id==='joy'?'joy':el.id==='mini'?'map':el.dataset.k,id:e.pointerId,ox:e.clientX-(r.left+r.width/2),oy:e.clientY-(r.top+r.height/2)}},true);
 addEventListener('pointermove',e=>{const d=SET.dr;if(!d||e.pointerId!==d.id)return;e.preventDefault();e.stopPropagation();CTL.pos[d.k]={x:Math.max(0,Math.min(1,(e.clientX-d.ox)/innerWidth)),y:Math.max(0,Math.min(1,(e.clientY-d.oy)/innerHeight))};ctlApply()},true);
 ['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{const d=SET.dr;if(!d||e.pointerId!==d.id)return;e.stopPropagation();SET.dr=null;ctlSave()},true));
 addEventListener('resize',()=>ctlApply());ctlApply();
@@ -1676,7 +1679,7 @@ function setEquip(v){equip=v;save();refreshHome();mpSend(true)}
 function refreshHome(){$('pName').textContent=pname;const lv=lvlOf(xp);$('pLvl').textContent='Level '+lv;$('pXp').style.width=clamp((xp-lvlXp(lv))/(lvlXp(lv+1)-lvlXp(lv)),0,1)*100+'%';$('gBoard').setAttribute('aria-pressed',equip==='board');$('gSki').setAttribute('aria-pressed',equip==='ski')}
 const click=(id,f)=>$(id).addEventListener('click',e=>{e.currentTarget.blur();f()});
 click('bRace',()=>startRace());click('bMp',()=>{show('mp');mpUi()});click('mpBack',()=>{show('menu')});click('mapClose',closeMap);
-$('mini').addEventListener('click',openMap);
+$('mini').addEventListener('click',()=>{if(!document.body.classList.contains('ctlEdit'))openMap()});
 click('mpMake',()=>{let c='';for(let i=0;i<5;i++)c+=CODECH[Math.random()*CODECH.length|0];mpJoin(c)});
 click('mpLeave',()=>{if(MP.named){MP.named.leave().catch(()=>{});MP.named=null;MP.code=null}MP.ghosts.forEach(g=>scene.remove(g.mesh.root));MP.ghosts.clear();mpUi('You left the room.')});
 click('mpFree',()=>{startFree();popup('Free ride together!','#ffffff','Your friends need to press Free ride too.')});
