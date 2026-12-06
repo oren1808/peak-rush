@@ -338,6 +338,9 @@ body.ctlEdit #hud{z-index:61}body.ctlEdit #hud .top,body.ctlEdit #hRoom{visibili
     <div class="row3"><button class="btn" id="rAgain">Race again</button><button class="btn gold" id="rShop" style="grid-column:auto">Shop</button><button class="btn plain" id="rMenu">Menu</button></div>
   </div>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
 /* Website multiplayer: rooms over free public MQTT brokers (used only when not on claude.ai) */
 (function(){if(window.claude&&window.claude.use)return;
 var LIBS=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'];
@@ -367,9 +370,6 @@ function joinRoom(name){return load().then(function(M){return new Promise(functi
 window.claude={use:function(n){return Promise.resolve(n==='room'?{join:joinRoom}:null)}};
 })();
 </script>
-<script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1670,7 +1670,7 @@ function mpFrame(t){
   syncRider(g,t)}
  MP.ghosts.forEach((g,id)=>{if(!seen.has(id)){scene.remove(g.mesh.root);MP.ghosts.delete(id)}});
 }
-Promise.resolve(window.claude?.use?.('room')).then(r=>{MP.room=r;MP.ok=!!r;mpUi()}).catch(()=>{MP.ok=false;mpUi()});
+window.claude?.use?.('room').then(r=>{MP.room=r;MP.ok=!!r;mpUi()}).catch(()=>{MP.ok=false;mpUi()});
 setTimeout(()=>{if(MP.ok==null){MP.ok=false;mpUi()}},12000);
 if(!window.claude?.use)MP.ok=false;
 $('mpJoinForm').addEventListener('submit',e=>{e.preventDefault();mpJoin($('mpCodeIn').value)});
