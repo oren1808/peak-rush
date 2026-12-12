@@ -58,7 +58,12 @@ h2{font:400 34px/1.05 'Lilita One',Impact,sans-serif;margin:0 0 6px;color:#1b255
 #prog b{position:absolute;right:-2px;top:-5px;width:6px;height:24px;background:repeating-linear-gradient(#fff 0 6px,#1b2550 6px 12px);border-radius:2px}
 .spacer{flex:1}
 #bCam{pointer-events:auto;height:46px;padding:0 10px;border-radius:14px;border:3px solid #1b2550;background:#fff;color:#1b2550;font:900 14px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1b2550}
-#bSnd,#bPause{pointer-events:auto;width:46px;height:46px;border-radius:14px;border:3px solid #1b2550;background:#fff;color:#1b2550;font:900 18px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1b2550}
+#bSnd,#bPause,#bFs{pointer-events:auto;width:46px;height:46px;border-radius:14px;border:3px solid #1b2550;background:#fff;color:#1b2550;font:900 18px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1b2550}
+#bFs svg,#bFsM svg{width:22px;height:22px;display:block;margin:auto}
+#bFsM{position:fixed;z-index:5;right:max(14px,env(safe-area-inset-right,0px));top:max(12px,env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px;height:46px;padding:0 12px;border-radius:14px;border:3px solid #1b2550;background:#fff;color:#1b2550;font:900 14px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1b2550}
+@media(max-width:600px){#bFsM{width:46px;padding:0;justify-content:center}#bFsM span{display:none}.home .logo{padding-right:54px}}
+@media(max-width:460px){#hud .top{gap:5px}#hud .stat{padding:5px 7px 6px}#hud .big{font-size:22px}#hud .sub{font-size:11px}#bSnd,#bPause,#bFs{width:38px;height:40px;font-size:15px}#bCam{height:40px;padding:0 6px;font-size:12px}#bFs svg{width:18px;height:18px}}
+#bFs:active,#bFsM:active{transform:translateY(3px);box-shadow:0 1px 0 #1b2550}
 #mini{pointer-events:auto;cursor:pointer;position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(max(10px,env(safe-area-inset-top,0px)) + 62px);width:calc(150px*var(--ms,1));height:calc(170px*var(--ms,1));border:3px solid #1b2550;border-radius:14px;background:#fff;box-shadow:0 4px 0 #1b2550}
 #act{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 110px);pointer-events:auto;font:400 22px/1 'Lilita One',Impact,sans-serif;background:#ffd23f;color:#1b2550;border:3px solid #1b2550;border-radius:16px;padding:12px 18px;box-shadow:0 5px 0 #1b2550;cursor:pointer;white-space:nowrap}
 #act kbd{font:900 14px Nunito,sans-serif;background:#fff;border:2px solid #1b2550;border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
@@ -214,7 +219,7 @@ body.ctlEdit #hud{z-index:61}body.ctlEdit #hud .top,body.ctlEdit #hRoom{visibili
     <div id="prog"></div>
     <div class="spacer" id="spc" hidden></div>
     <div class="stat"><div id="hSpd" class="big">0</div><div class="sub">km/h</div></div>
-    <button id="bSnd" class="hbtn" aria-label="Sound on or off">&#x1F50A;</button><button id="bCam" class="hbtn" aria-label="Reset camera">View</button><button id="bPause" aria-label="Pause">II</button>
+    <button id="bSnd" class="hbtn" aria-label="Sound on or off">&#x1F50A;</button><button id="bCam" class="hbtn" aria-label="Reset camera">View</button><button id="bFs" class="hbtn" aria-label="Full screen" title="Full screen (Z)" hidden></button><button id="bPause" aria-label="Pause">II</button>
   </div>
   <canvas id="mini" width="300" height="340" hidden title="Open the map"></canvas>
 </div>
@@ -229,11 +234,12 @@ body.ctlEdit #hud{z-index:61}body.ctlEdit #hud .top,body.ctlEdit #hRoom{visibili
   <div class="grp"><div class="tb" data-k="walk" id="bWalk" hidden>&#128694;<small>walk</small></div><div class="tb" data-k="tuck">&#9660;<small>tuck</small></div><div class="tb" data-k="flip">&#10227;<small>flip</small></div><div class="tb jump" data-k="jump">JUMP</div></div>
 </div>
 
+<button id="bFsM" aria-label="Full screen" title="Full screen (Z)" hidden></button>
 <div id="menu" class="home">
   <div class="hwrap">
     <div class="hleft">
       <div class="logo"><span class="l1">Peak</span><span class="l2">Rush</span><span class="l3">3D</span></div>
-      <p class="tagline">Race your friends. Hit the terrain park. Snowboard or ski. <span style="display:inline-block;background:#ffd23f;color:#1b2550;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;vertical-align:middle">Version 20: Super map</span></p>
+      <p class="tagline">Race your friends. Hit the terrain park. Snowboard or ski. <span style="display:inline-block;background:#ffd23f;color:#1b2550;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;vertical-align:middle">Version 21: Full screen</span></p>
       <div class="hbtns">
         <button class="hb race" id="bRace"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V6M8 7h22l-5 7 5 7H8" fill="#fff" stroke="#1b2550" stroke-width="3" stroke-linejoin="round"/><path d="M8 7h7v7H8zm7 7h7v7h-7z" fill="#1b2550"/></svg></span><span><b>Race</b><small>Beat 3 riders to the finish line</small></span></button>
         <button class="hb free" id="bFree"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 34l12-20 6 9 5-7 11 18z" fill="#fff" stroke="#1b2550" stroke-width="3" stroke-linejoin="round"/><path d="M12 19l3-5 3 5-3 2z" fill="#1fb6ff"/></svg></span><span><b>Free ride</b><small>A giant 26 km wide mountain: 34 places to explore</small></span></button>
@@ -1753,6 +1759,18 @@ function closeSet(){show(SET.from==='pause'?'pause':'menu')}
 [['Js','js'],['Bs','bs'],['Op','op'],['Ms','ms']].forEach(([id,k])=>$('s'+id).addEventListener('input',e=>{CTL[k]=Math.max(0.3,Math.min(2,(+e.target.value||100)/100));$('v'+id).textContent=Math.round(CTL[k]*100)+'%';ctlApply();ctlSave()}));
 function ctlEdit(on){const b=document.body;if(on){SET.pt=$('touch').hidden;SET.pw=$('bWalk').hidden;SET.ph=$('hud').hidden;SET.pm=$('mini').hidden;show(null);$('touch').hidden=false;$('bWalk').hidden=false;$('hud').hidden=false;$('mini').hidden=false;if(!miniBase||!st.pl){mctx.setTransform(mini.width/300,0,0,mini.height/340,0,0);mctx.fillStyle='#dfe9f7';mctx.fillRect(0,0,300,340);mctx.fillStyle='#1b2550';mctx.font="900 40px Nunito,sans-serif";mctx.textAlign='center';mctx.textBaseline='middle';mctx.fillText('MAP',150,170)}b.classList.add('ctlEdit');$('ctlDim').hidden=false;$('ctlBar').hidden=false;requestAnimationFrame(ctlGrab)}
  else{SET.dr=null;b.classList.remove('ctlEdit');$('ctlDim').hidden=true;$('ctlBar').hidden=true;$('touch').hidden=SET.pt;$('bWalk').hidden=SET.pw;$('hud').hidden=SET.ph;$('mini').hidden=SET.pm;ctlSave();openSet(SET.from)}}
+/* ===== Full screen button (Version 21) ===== */
+const FS={el:()=>document.fullscreenElement||document.webkitFullscreenElement||null,
+ ok:()=>{const d=document.documentElement;return !!((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&(d.requestFullscreen||d.webkitRequestFullscreen))}};
+const FS_IN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" fill="none" stroke="#1b2550" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const FS_OUT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6" fill="none" stroke="#1b2550" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function fsToggle(){const d=document.documentElement;try{if(FS.el()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
+function fsUi(){const on=!!FS.el(),ok=FS.ok();[['bFs',''],['bFsM',on?' Exit':' Full screen']].forEach(([id,t])=>{const b=$(id);if(!b)return;b.hidden=!ok;b.innerHTML=(on?FS_OUT:FS_IN)+(t?'<span>'+t+'</span>':'');b.setAttribute('aria-label',on?'Exit full screen':'Full screen');b.setAttribute('aria-pressed',String(on))});
+ const m=$('menu');if($('bFsM')&&m)$('bFsM').style.display=(ok&&!m.hidden)?'':'none'}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{fsUi();setTimeout(()=>{try{resize();ctlApply()}catch(e){}},60)}));
+$('bFs').addEventListener('click',e=>{e.stopPropagation();fsToggle()});$('bFsM').addEventListener('click',e=>{e.stopPropagation();fsToggle()});
+addEventListener('keydown',e=>{if((e.key==='z'||e.key==='Z')&&!e.repeat&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||'')){fsToggle()}});
+new MutationObserver(fsUi).observe($('menu'),{attributes:true,attributeFilter:['hidden']});fsUi();
 $('bSet').addEventListener('click',()=>openSet('menu'));$('pSet').addEventListener('click',()=>openSet('pause'));$('sBack').addEventListener('click',closeSet);
 $('sMove').addEventListener('click',()=>ctlEdit(true));$('cDone').addEventListener('click',()=>ctlEdit(false));
 $('cReset').addEventListener('click',()=>{CTL.pos={};ctlApply();requestAnimationFrame(()=>{ctlGrab();ctlSave()})});
